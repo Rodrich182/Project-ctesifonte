@@ -16,7 +16,7 @@ def main():
     ap.add_argument("--jpeg_q", type=int, default=95)
     args = ap.parse_args()
 
-    args.out_dir.mkdir(parents=True, exist_ok=True)
+    args.out_dir.mkdir(parents=True, exist_ok=True) 
     args.out_csv.parent.mkdir(parents=True, exist_ok=True)
 
     cap = cv2.VideoCapture(str(args.video))
@@ -26,11 +26,11 @@ def main():
     video_fps = cap.get(cv2.CAP_PROP_FPS) or 0
     total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
 
-    step = 1.0 / args.fps
-    next_t = args.t0
-    frame_idx = 0
-    saved = 0
-    rows = []
+    step = 1.0 / args.fps   # how many seconds a fotogram is saved
+    next_t = args.t0        # The next instant(in seconds) in which the  frame is saved
+    frame_idx = 0           # read fotogram counter
+    saved = 0       # saved fotogram counter
+    rows = []               # list of tuples (frame_id, frame_path, t_s)
 
     pbar = tqdm(total=total_frames if total_frames > 0 else None, desc="Leyendo video")
     while True:
@@ -38,7 +38,7 @@ def main():
         if not ok:
             break
 
-        t_s = (cap.get(cv2.CAP_PROP_POS_MSEC) or 0.0) / 1000.0
+        t_s = (cap.get(cv2.CAP_PROP_POS_MSEC) or 0.0) / 1000.0 # current time in seconds
         frame_idx += 1
         pbar.update(1)
 
@@ -47,7 +47,7 @@ def main():
         if t_s > args.t1:
             break
 
-        if t_s + 1e-6 >= next_t:
+        if t_s + 1e-6 >= next_t:    # saves the frame if the current time is greater than or equal to the next instant
             name = f"frame_{saved:06d}.jpg"
             out_path = args.out_dir / name
             cv2.imwrite(str(out_path), frame, [cv2.IMWRITE_JPEG_QUALITY, args.jpeg_q])

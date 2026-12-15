@@ -113,9 +113,9 @@ def main():
         for c in range(cols):
             x0 = bxmin + c * args.max_size * xres
             x1 = min(bxmin + (c + 1) * args.max_size * xres, bxmax)
-            y0 = bymin + r * args.max_size * yres
-            y1 = min(bymin + (r + 1) * args.max_size * yres, bymax)
-
+            y1 = bymax - r * args.max_size * yres
+            y0 = max(bymax - (r + 1) * args.max_size * yres, bymin)
+            
             w = int(round((x1 - x0) / xres))
             h = int(round((y1 - y0) / yres))
             w = max(1, min(args.max_size, w))

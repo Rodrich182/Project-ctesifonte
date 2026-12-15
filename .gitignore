@@ -1,0 +1,11 @@
+ejercicios python/
+claude outputs/
+# FlamUAV
+__pycache__/
+*.pyc
+FlamUAV/install_log.txt
+FlamUAV/pruebas/*.log
+findings.md
+progress.md
+task_plan.md
+_t/

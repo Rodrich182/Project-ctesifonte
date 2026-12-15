@@ -12,6 +12,12 @@ RE_DJI_LON = re.compile(r"\[longitude:\s*(?P<lon>-?\d+(?:\.\d+)?)\]", re.IGNOREC
 RE_DJI_REL_ALT = re.compile(r"\[rel_alt:\s*(?P<alt>-?\d+(?:\.\d+)?)", re.IGNORECASE)
 RE_DJI_ABS_ALT = re.compile(r"\[abs_alt:\s*(?P<alt>-?\d+(?:\.\d+)?)", re.IGNORECASE)
 
+#A revisar;
+#RE_LATLON_DEC = re.compile(r"(?P<lat>-?\d{1,3}\.\d+)\s*[,;\s]\s*(?P<lon>-?\d{1,3}\.\d+)")
+#RE_LAT_DMS = re.compile(r"(?P<lat_deg>\d{1,3})[°\s]+(?P<lat_min>\d{1,2})['\s]+(?P<lat_sec>\d{1,2}(?:\.\d+)?)[\"\s]*(?P<lat_hem>[NS])", re.I)
+#RE_LON_DMS = re.compile(r"(?P<lon_deg>\d{1,3})[°\s]+(?P<lon_min>\d{1,2})['\s]+(?P<lon_sec>\d{1,2}(?:\.\d+)?)[\"\s]*(?P<lon_hem>[EOW])", re.I)
+#RE_ALT = re.compile(r"(?:altitude|alt|height|h)\s*[:=]\s*(?P<alt>-?\d+(?:\.\d+)?)", re.I)
+#Son  expresiones para buscar latitud, longitud y altitud en drones viejos 
 
 # Convertir a decimal
 def dms_to_dd(deg: float, minute: float, sec: float, hem: str) -> float:

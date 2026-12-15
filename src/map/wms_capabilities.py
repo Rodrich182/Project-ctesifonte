@@ -1,3 +1,6 @@
+# This script is designed to fetch and parse the GetCapabilities XML from a WMS (Web Map Service) endpoint. It extracts layer names and time dimensions, saving the results to specified output files. The script includes error 
+# handling for network requests and XML parsing, ensuring robustness in various scenarios.
+
 from __future__ import annotations
 import argparse
 from pathlib import Path
@@ -8,23 +11,23 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 
-def _ensure_cap_url(url: str) -> str:
-    u = url.strip()
+def _ensure_cap_url(url: str) -> str:   # This function ensures that the provided URL is a valid WMS GetCapabilities request URL. 
+    u = url.strip()                     # strip() removes any leading or trailing whitespace from the URL string.
     if "request=getcapabilities" in u.lower():
         return u
-    sep = "&" if "?" in u else "?"
+    sep = "&" if "?" in u else "?"  # sep means
     return f"{u}{sep}SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0"
 
 
-def _session_with_retries(retries: int) -> requests.Session:
+def _session_with_retries(retries: int) -> requests.Session:    #This function creates a requests.Session object with retry logic.
     s = requests.Session()
-    retry = Retry(
+    retry = Retry(      #Retry policy 
         total=retries,
         connect=retries,
         read=retries,
-        backoff_factor=0.8,
-        status_forcelist=(429, 500, 502, 503, 504),
-        allowed_methods=frozenset(["GET"]),
+        backoff_factor=0.8, #wait between retries 
+        status_forcelist=(429, 500, 502, 503, 504), #If server returns this, it will retry
+        allowed_methods=frozenset(["GET"]), #Only GET requests will be retried
         raise_on_status=False,
     )
     adapter = HTTPAdapter(max_retries=retry, pool_connections=10, pool_maxsize=10)
@@ -59,13 +62,13 @@ def main():
     args.dump.write_bytes(r.content)
 
     try:
-        root = ET.fromstring(r.content)
+        root = ET.fromstring(r.content)     #ET is the standard python library for parsing and creating XML data
     except ET.ParseError:
-        print("Respuesta no es XML válido. Guardada en:", args.dump)
+        print("Respuesta no es XML válido. Guardada en:", args.dump)    
         print("Primeros 300 chars:\n", r.text[:300])
         return
 
-    ns = {"wms": "http://www.opengis.net/wms"}
+    ns = {"wms": "http://www.opengis.net/wms"} #namespaces dict
     names = set()
 
     for tag in (".//wms:Layer/wms:Name", ".//Layer/Name"):
